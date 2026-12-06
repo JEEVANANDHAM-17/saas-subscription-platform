@@ -40,7 +40,10 @@ describe('auth', () => {
     server.use(
       http.post('/api/login', async ({ request }) => {
         loginBody = await request.json()
-        return HttpResponse.json({ message: 'Login successful', access_token: token, token_type: 'Bearer', expires_in: 3600 })
+        return HttpResponse.json({
+          code: 200,
+          message: { access_token: token, token_type: 'Bearer', expires_in: 3600 },
+        })
       }),
       http.get('/api/plan', ({ request }) =>
         request.headers.get('Authorization') === `Bearer ${token}`

@@ -9,11 +9,15 @@ export interface LoginRequest {
 }
 
 export interface LoginResponse {
-  message: string
   access_token: string
   token_type: string
   /** Seconds. */
   expires_in: number
+}
+
+interface ApiResponse<T> {
+  code: number
+  message: T
 }
 
 export interface SignupRequest {
@@ -24,7 +28,8 @@ export interface SignupRequest {
 }
 
 export function login(body: LoginRequest) {
-  return api<LoginResponse>('/login', { method: 'POST', body, auth: false })
+  return api<ApiResponse<LoginResponse>>('/login', { method: 'POST', body, auth: false })
+    .then((response) => response.message)
 }
 
 // The response body isn't used: after signing up, the user logs in on the login page.
