@@ -9,12 +9,18 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.Setter;
 import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.LastModifiedDate;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
 @Entity
 @Table(name = "CustomerTable")
+@Getter
+@Setter
+@Builder
 @EntityListeners(AuditingEntityListener.class)
 public class CustomerTable {
 
@@ -35,7 +41,7 @@ public class CustomerTable {
     private String customerEmail;
 
     @Column(name = "CustomerPhone", length = 30)
-    private long customerPhone;
+    private Long customerPhone;
 
     @Column(name = "CustomerBillingAddress", length = 255)
     private String customerBillingAddress;

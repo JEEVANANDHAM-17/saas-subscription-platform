@@ -17,7 +17,6 @@ import java.util.List;
 public class PlanController {
 
     private final PlanService planService;
-    private PlanService service;
 
     @PostMapping("/plan")
     public ResponseEntity<PlanResponse> planCreation(@Validated @RequestBody PlanCreationRequest planCreationRequest)
