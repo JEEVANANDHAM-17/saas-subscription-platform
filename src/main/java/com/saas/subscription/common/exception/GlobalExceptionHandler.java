@@ -17,6 +17,7 @@ import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExcep
 
 import java.io.PrintWriter;
 import java.io.StringWriter;
+import java.net.http.HttpResponse;
 import java.util.stream.Collectors;
 
 /**
@@ -51,7 +52,7 @@ public class GlobalExceptionHandler {
 //    }
 
     @ExceptionHandler(Exception.class)
-    public ResponseEntity<ApiResponse<String>> handleUnexpected(Exception exception)
+    public ResponseEntity<ApiResponse<String>> handleUnexpected(Exception exception, HttpServletRequest request)
     {
         if (exception instanceof ErrorResponse error)
         {
@@ -69,7 +70,14 @@ public class GlobalExceptionHandler {
                     .body(new ApiResponse<>(status.value(), message));
         }
 
+        String message = HttpStatus.INTERNAL_SERVER_ERROR.getReasonPhrase();
+        String stackTrace = request.getParameter("stacktrace");
+        if(Boolean.parseBoolean(stackTrace))
+        {
+            message = exception.getMessage();
+        }
+
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-                .body(new ApiResponse<>(500, exception.getMessage()));
+                .body(new ApiResponse<>(500, message));
     }
 }
