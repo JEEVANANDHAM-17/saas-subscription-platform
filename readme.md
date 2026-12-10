@@ -1,6 +1,12 @@
 This is a app for managing you subscriptions
+This is developed in spring
 
-to start this in terminal by using debugger port use bellow code
+To run this project
+
+download java, mysql, other stuff like gradle will auto installed by intellij
+
+to run this project in terminal by using debugger port use bellow code 
+
 .\gradlew.bat bootRun --debug-jvm
 
 if by using specific port
@@ -19,6 +25,7 @@ npm run dev
 Open http://localhost:5180. The dev server forwards `/api/*` to the backend on http://localhost:8080,
 so start the backend first. If the backend runs on another port:
 
+Below line is important to run in client, if you hit apis directly then nvm
 ```
 $env:API_TARGET="http://localhost:8081"; npm run dev
 ```
