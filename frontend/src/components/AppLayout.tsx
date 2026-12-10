@@ -1,12 +1,14 @@
-import { Layers, LogOut } from 'lucide-react'
+import { Layers, LogOut, UsersRound } from 'lucide-react'
 import { NavLink, Outlet } from 'react-router'
 import { Logo } from '@/components/Logo'
 import { Button } from '@/components/ui/button'
 import { useAuth } from '@/features/auth/auth-context'
 import { cn } from '@/lib/utils'
 
-// Add Customers, Subscriptions, Invoices, Payments here as their APIs land.
-const navItems = [{ to: '/plans', label: 'Plans', icon: Layers }]
+const navItems = [
+  { to: '/plans', label: 'Plans', icon: Layers },
+  { to: '/customers', label: 'Customers', icon: UsersRound },
+]
 
 export function AppLayout() {
   return (

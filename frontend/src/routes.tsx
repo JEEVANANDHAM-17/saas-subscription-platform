@@ -4,6 +4,9 @@ import { buttonVariants } from '@/components/ui/button'
 import { LoginPage } from '@/features/auth/LoginPage'
 import { GuestOnly, RequireAuth } from '@/features/auth/RouteGuards'
 import { SignupPage } from '@/features/auth/SignupPage'
+import { CustomerDetailPage } from '@/features/customers/CustomerDetailPage'
+import { CustomersPage } from '@/features/customers/CustomersPage'
+import { NewCustomerPage } from '@/features/customers/NewCustomerPage'
 import { NewPlanPage } from '@/features/plans/NewPlanPage'
 import { PlanDetailPage } from '@/features/plans/PlanDetailPage'
 import { PlansPage } from '@/features/plans/PlansPage'
@@ -26,6 +29,9 @@ export const routes: RouteObject[] = [
           { path: '/plans', element: <PlansPage /> },
           { path: '/plans/new', element: <NewPlanPage /> },
           { path: '/plans/:planId', element: <PlanDetailPage /> },
+          { path: '/customers', element: <CustomersPage /> },
+          { path: '/customers/new', element: <NewCustomerPage /> },
+          { path: '/customers/:customerId', element: <CustomerDetailPage /> },
         ],
       },
     ],
