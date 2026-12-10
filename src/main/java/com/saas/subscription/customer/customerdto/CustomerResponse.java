@@ -7,7 +7,7 @@ import lombok.Getter;
 @Getter
 @Builder
 public class CustomerResponse {
-    private final long customerId;
+    private final long customerID;
     private final String customerName;
     private final String customerEmail;
     private final String customerStatus;
@@ -16,7 +16,7 @@ public class CustomerResponse {
 
     public static CustomerResponse from(CustomerTable customer) {
         return CustomerResponse.builder()
-                .customerId(customer.getCustomerID())
+                .customerID(customer.getCustomerID())
                 .customerName(customer.getCustomerName())
                 .customerEmail(customer.getCustomerEmail())
                 .customerStatus(customer.getCustomerStatus().name())
@@ -26,7 +26,7 @@ public class CustomerResponse {
 
     public static CustomerResponse detailsFrom(CustomerTable customer) {
         return CustomerResponse.builder()
-                .customerId(customer.getCustomerID())
+                .customerID(customer.getCustomerID())
                 .customerName(customer.getCustomerName())
                 .customerEmail(customer.getCustomerEmail())
                 .customerStatus(customer.getCustomerStatus().name())
